@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="description" content="Tiki Topple — The Tactical Game of Totem Domination! Play the card game online." />
+  <title>Tiki Topple — Play Online</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Fredoka+One&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ===== INTRO SCREEN ===== -->
+  <div id="introScreen" class="intro-screen">
+    <video id="introVideo" autoplay muted controls playsinline style="position:absolute; width:100%; height:100%; object-fit:cover; z-index:0;">
+      <source src="intro.mp4" type="video/mp4">
+    </video>
+    <div class="intro-bg" style="z-index: 1;"></div>
+    <!-- Face symbol removed per user request -->
+
+    <button class="skip-intro-btn" id="skipIntroBtn" style="z-index: 3;">Skip Intro →</button>
+    <div class="intro-loader" style="z-index: 2;">
+      <div class="loader-bar"></div>
+    </div>
+  </div>
+
+  <!-- ===== HOME SCREEN ===== -->
+  <div id="homeScreen" class="screen home-screen hidden">
+    <div class="home-bg">
+      <img src="images/tiki-bg.png" alt="" class="home-bg-img" onerror="this.style.display='none'" />
+      <div class="home-bg-overlay"></div>
+    </div>
+    <div class="home-content">
+      <div class="home-logo-wrap">
+        <div class="home-moai">🗿</div>
+        <h1 class="home-title">Tiki Topple</h1>
+        <p class="home-subtitle">The Tactical Game of Totem Domination!</p>
+      </div>
+      <div class="home-buttons">
+        <button class="home-btn local-btn" id="localGameBtn">
+          <span class="btn-icon">🎮</span> Local Game
+        </button>
+        <button class="home-btn multi-btn" id="multiplayerBtn">
+          <span class="btn-icon">🌐</span> Multiplayer
+        </button>
+      </div>
+      <p class="home-note">2-4 players • Play locally or invite friends!</p>
+    </div>
+    <div class="home-decorations">
+      <div class="deco-leaf deco-left">🌿</div>
+      <div class="deco-flower deco-right">🌸</div>
+    </div>
+  </div>
+
+  <!-- ===== SETUP SCREEN ===== -->
+  <div id="setupScreen" class="screen setup-screen hidden">
+    <div class="home-bg">
+      <img src="images/tiki-bg.png" alt="" class="home-bg-img" onerror="this.style.display='none'" />
+      <div class="home-bg-overlay"></div>
+    </div>
+    <div class="setup-header">
+      <div class="home-moai small">🗿</div>
+      <h1 class="home-title small">Tiki Topple</h1>
+      <p class="home-subtitle small">The Tactical Game of Totem Domination!</p>
+    </div>
+    <div class="setup-panel">
+      <h2 class="setup-title">Game Setup</h2>
+      <div class="setup-section">
+        <label class="setup-label">Number of Players (2-4)</label>
+        <div class="player-count-btns" id="playerCountBtns">
+          <button class="count-btn active" data-count="2">2</button>
+          <button class="count-btn" data-count="3">3</button>
+          <button class="count-btn" data-count="4">4</button>
+        </div>
+        <p class="rounds-note" id="roundsNote">4 rounds • 7 action cards each • 1 secret tiki card</p>
+      </div>
+      <div class="players-list" id="playersList"></div>
+      <button class="start-game-btn" id="startGameBtn">🌸 Start Game</button>
+      <div class="how-to-play-toggle" id="howToPlayToggle">
+        <span>▼ ► 📺 How to Play</span>
+      </div>
+      <div class="how-to-play-content hidden" id="howToPlayContent">
+        <ul class="rules-list">
+          <li>• 9 unique tikis are stacked in a totem pole, grouped by symbol 💎 🔥 ⭐</li>
+          <li>• Each player gets 7 action cards and 1 secret tiki card showing 3 tikis</li>
+          <li>• <strong>Tiki Up (1/2/3):</strong> Move a tiki up 1-3 spaces toward the top</li>
+          <li>• <strong>Tiki Topple:</strong> Send any tiki to the very bottom of the stack</li>
+          <li>• <strong>Tiki Toast:</strong> Remove the bottom tiki from the game entirely!</li>
+          <li>• Round ends when 3 tikis remain or all cards are used</li>
+          <li>• Score points for your 3 secret tikis based on their totem position</li>
+          <li>• Highest position = 9 pts, lowest = 1 pt. Eliminated tikis score 0!</li>
+        </ul>
+      </div>
+    </div>
+    <button class="back-btn" id="setupBackBtn">← Back</button>
+  </div>
+
+  <!-- ===== MULTIPLAYER SCREEN ===== -->
+  <div id="multiplayerScreen" class="screen multiplayer-screen hidden">
+    <div class="home-bg">
+      <img src="images/tiki-bg.png" alt="" class="home-bg-img" onerror="this.style.display='none'" />
+      <div class="home-bg-overlay"></div>
+    </div>
+    <div class="mp-panel">
+      <h2 class="setup-title">Multiplayer</h2>
+      <div class="mp-options">
+        <button class="mp-btn" id="createRoomBtn">
+          <span class="mp-icon">🏝️</span>
+          <span class="mp-label">Create Room</span>
+          <span class="mp-sub">Host a private game</span>
+        </button>
+        <button class="mp-btn" id="joinRoomBtn">
+          <span class="mp-icon">🚪</span>
+          <span class="mp-label">Join Room</span>
+          <span class="mp-sub">Enter a room code</span>
+        </button>
+      </div>
+      <div class="mp-room-code hidden" id="mpRoomCode">
+        <p class="mp-code-label">Your Room Code:</p>
+        <div class="mp-code" id="roomCodeDisplay">TIKI-7324</div>
+        <p class="mp-wait">Waiting for players... (1/4)</p>
+        <button class="start-game-btn small" id="mpStartBtn">Start with 1 Player</button>
+      </div>
+      <div class="mp-join-form hidden" id="mpJoinForm">
+        <input type="text" placeholder="Enter room code..." class="mp-input" id="roomCodeInput" maxlength="9" />
+        <button class="start-game-btn small" id="joinRoomSubmit">Join!</button>
+      </div>
+    </div>
+    <button class="back-btn" id="mpBackBtn">← Back</button>
+  </div>
+
+  <!-- ===== GAME SCREEN ===== -->
+  <div id="gameScreen" class="screen game-screen hidden">
+    <!-- Game Background -->
+    <div class="game-bg">
+      <img src="images/game-board-bg.png" alt="" class="game-bg-img" onerror="this.style.display='none'" />
+      <div class="game-bg-overlay"></div>
+    </div>
+
+    <!-- Player Scoreboards (top-left) -->
+    <div class="scoreboards" id="scoreboards"></div>
+
+    <!-- Totem Pole (center) -->
+    <div class="totem-area" id="totemArea">
+      <div class="totem-stack" id="totemStack">
+        <!-- Tiki items rendered by JS -->
+      </div>
+      <div class="totem-label-bottom">↓ BOTTOM</div>
+    </div>
+
+    <!-- Cancel Selection Button -->
+    <button class="cancel-sel-btn hidden" id="cancelSelBtn">✕ Cancel selection</button>
+
+    <!-- Card Area (bottom) -->
+    <div class="cards-area">
+      <div class="cards-label" id="cardsLabel">Your Cards</div>
+      <div class="cards-hand" id="cardsHand"></div>
+    </div>
+
+    <!-- Game Message Overlay -->
+    <div class="game-message hidden" id="gameMessage">
+      <div class="gm-content">
+        <div class="gm-icon" id="gmIcon">🗿</div>
+        <h3 id="gmTitle">Round Over!</h3>
+        <p id="gmText"></p>
+        <button class="start-game-btn" id="gmBtn">Continue</button>
+      </div>
+    </div>
+
+    <!-- Turn Indicator -->
+    <div class="turn-indicator" id="turnIndicator">
+      <div class="turn-dot" id="turnDot"></div>
+      <span id="turnName">Player 1's Turn</span>
+    </div>
+  </div>
+
+  <!-- ===== RESULTS SCREEN ===== -->
+  <div id="resultsScreen" class="screen results-screen hidden">
+    <div class="home-bg">
+      <div class="home-bg-overlay dark"></div>
+    </div>
+    <div class="results-panel">
+      <div class="results-trophy">🏆</div>
+      <h2 class="results-title" id="resultsTitle">Player 1 Wins!</h2>
+      <div class="results-scores" id="resultsScores"></div>
+      <div class="results-btns">
+        <button class="start-game-btn" id="playAgainBtn">🌺 Play Again</button>
+        <button class="home-btn local-btn small" id="resultsHomeBtn">🏠 Home</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== SECRET TIKI REVEAL OVERLAY ===== -->
+  <div id="secretRevealOverlay" class="secret-overlay hidden">
+    <div class="secret-panel">
+      <h3 class="secret-title">🔒 Your Secret Mission</h3>
+      <p class="secret-subtitle" id="secretPlayerName">Player 1</p>
+      <p class="secret-desc">Score points for these 3 tikis' positions!</p>
+      <div class="secret-tikis" id="secretTikis"></div>
+      <button class="start-game-btn" id="secretOkBtn">Got it! Hide</button>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
